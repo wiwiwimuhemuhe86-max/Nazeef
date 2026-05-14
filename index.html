@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Understanding Artificial Intelligence</title>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --bg-color: #f0f9ff;
+            --text-color: #1e293b;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            width: 90%;
+            max-width: 800px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            overflow: hidden;
+            position: relative;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .slide {
+            display: none;
+            padding: 40px;
+            animation: fadeIn 0.5s ease-in-out;
+            flex-grow: 1;
+            overflow-y: auto;
+            max-height: 70vh;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        h1, h2 {
+            color: var(--primary-color);
+        }
+
+        p, li {
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #93c5fd, #3b82f6);
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 40px;
+            background-color: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            font-size: 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+        }
+
+        button:disabled {
+            background-color: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        /* Quiz Styles */
+        .question-block {
+            margin-bottom: 25px;
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .options label {
+            display: block;
+            margin: 8px 0;
+            cursor: pointer;
+        }
+
+        #score-display {
+            font-size: 3rem;
+            color: var(--primary-color);
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- SLIDE 1: Introduction -->
+        <div class="slide active" id="slide-0">
+            <div class="image-placeholder">Artificial Intelligence</div>
+            <h1>What is Artificial Intelligence?</h1>
+            <p>Artificial Intelligence (AI) refers to the simulation of human intelligence in machines that are programmed to think, learn, and problem-solve like humans.</p>
+            <p>Instead of just following a strict set of rules, AI systems analyze data, recognize patterns, and make decisions with minimal human intervention.</p>
+        </div>
+
+        <!-- SLIDE 2: Types of AI -->
+        <div class="slide" id="slide-1">
+            <h2>The Three Stages of AI</h2>
+            <ul>
+                <li><strong>Artificial Narrow Intelligence (ANI):</strong> Also known as "Weak AI." This is the AI we have today. It is trained to perform specific tasks (e.g., Siri, Alexa, Chess bots, facial recognition).</li>
+                <br>
+                <li><strong>Artificial General Intelligence (AGI):</strong> Also known as "Strong AI." This is a theoretical stage where machines will possess human-level intelligence and can learn any intellectual task a human can.</li>
+                <br>
+                <li><strong>Artificial Superintelligence (ASI):</strong> A future concept where AI surpasses human intelligence across all fields, including creativity, general wisdom, and problem-solving.</li>
+            </ul>
+        </div>
+
+        <!-- SLIDE 3: How it Works -->
+        <div class="slide" id="slide-2">
+            <h2>How Does AI Work?</h2>
+            <p>AI is powered by several underlying technologies:</p>
+            <ul>
+                <li><strong>Machine Learning (ML):</strong> A subset of AI where computers are given large amounts of data and learn how to perform tasks without being explicitly programmed.</li>
+                <li><strong>Deep Learning:</strong> A more complex subset of ML that uses <em>Artificial Neural Networks</em> inspired by the human brain to process data in multiple layers.</li>
+                <li><strong>Natural Language Processing (NLP):</strong> Allows computers to understand, interpret, and generate human language (e.g., ChatGPT).</li>
+            </ul>
+        </div>
+
+        <!-- SLIDE 4: Examples -->
+        <div class="slide" id="slide-3">
+            <h2>Everyday Examples of AI</h2>
+            <p>You probably use AI multiple times a day without realizing it!</p>
+            <ul>
+                <li><strong>Social Media Feeds:</strong> Algorithms decide what posts or TikToks to show you based on your past behavior.</li>
+                <li><strong>Navigation Apps:</strong> Google Maps uses AI to analyze traffic speeds and find the fastest route.</li>
+                <li><strong>Streaming Services:</strong> Netflix and Spotify use AI to recommend movies and music you might like.</li>
+                <li><strong>Smart Cars:</strong> Tesla's autopilot uses computer vision to "see" the road and drive autonomously.</li>
+            </ul>
+        </div>
+
+        <!-- SLIDE 5: The Quiz -->
+        <div class="slide" id="slide-4">
+            <h2>Test Your Knowledge!</h2>
+            <p>Answer the 10 questions below to see how much you've learned.</p>
+            <div id="quiz-container">
+                <!-- Quiz questions injected here by JavaScript -->
+            </div>
+        </div>
+
+        <!-- SLIDE 6: Results -->
+        <div class="slide" id="slide-5">
+            <h2>Quiz Results</h2>
+            <p style="text-align: center;">You scored:</p>
+            <div id="score-display">0/10</div>
+            <p id="score-message" style="text-align: center; font-weight: bold;"></p>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="navigation">
+            <button id="prevBtn" onclick="changeSlide(-1)" disabled>Previous</button>
+            <button id="nextBtn" onclick="changeSlide(1)">Next</button>
+        </div>
+
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const totalSlides = document.querySelectorAll('.slide').length;
+
+        // Quiz Data (10 Questions)
+        const quizData = [
+            {
+                question: "What does AI stand for?",
+                options: ["Automated Internet", "Artificial Intelligence", "Applied Information", "Artistic Intellect"],
+                answer: 1
+            },
+            {
+                question: "Which type of AI do we currently have today?",
+                options: ["Artificial Superintelligence", "Artificial General Intelligence", "Artificial Narrow Intelligence", "None of the above"],
+                answer: 2
+            },
+            {
+                question: "What is Machine Learning?",
+                options: ["Machines physically building other machines", "Computers learning from data without explicit programming", "A type of robot hardware", "A new programming language"],
+                answer: 1
+            },
+            {
+                question: "Which technology allows AI to understand human speech and text?",
+                options: ["Natural Language Processing (NLP)", "Computer Vision", "Blockchain", "Quantum Computing"],
+                answer: 0
+            },
+            {
+                question: "Deep Learning is inspired by the structure of what?",
+                options: ["The solar system", "The human brain (Neural Networks)", "Plant cells", "Computer motherboards"],
+                answer: 1
+            },
+            {
+                question: "What is Artificial General Intelligence (AGI)?",
+                options: ["AI that can only play chess", "AI that is dumber than a human", "AI that equals human-level intelligence", "AI used only in cars"],
+                answer: 2
+            },
+            {
+                question: "Which of the following is NOT an everyday example of AI?",
+                options: ["Netflix recommendations", "A standard mechanical bicycle", "Siri / Alexa", "Google Maps traffic routing"],
+                answer: 1
+            },
+            {
+                question: "What feeds Machine Learning algorithms so they can learn?",
+                options: ["Electricity only", "Data", "Microchips", "HTML code"],
+                answer: 1
+            },
+            {
+                question: "What happens when AI surpasses human intelligence across all fields?",
+                options: ["It becomes Artificial Superintelligence (ASI)", "It breaks down", "It becomes Artificial Narrow Intelligence (ANI)", "It deletes itself"],
+                answer: 0
+            },
+            {
+                question: "True or False: AI systems follow a strict set of rules and can never adapt to new information.",
+                options: ["True", "False"],
+                answer: 1
+            }
+        ];
+
+        // Load Quiz into Slide 5
+        const quizContainer = document.getElementById("quiz-container");
+        quizData.forEach((q, index) => {
+            let optionsHTML = '';
+            q.options.forEach((opt, i) => {
+                optionsHTML += `
+                    <label>
+                        <input type="radio" name="q${index}" value="${i}"> ${opt}
+                    </label>
+                `;
+            });
+
+            quizContainer.innerHTML += `
+                <div class="question-block">
+                    <strong>${index + 1}. ${q.question}</strong>
+                    <div class="options">
+                        ${optionsHTML}
+                    </div>
+                </div>
+            `;
+        });
+
+        // Slide Navigation Logic
+        function changeSlide(direction) {
+            // Hide current slide
+            document.getElementById(`slide-${currentSlide}`).classList.remove('active');
+            
+            // If user clicks "Submit Quiz" on the quiz slide
+            if(currentSlide === 4 && direction === 1) {
+                calculateScore();
+            }
+
+            // Update current slide index
+            currentSlide += direction;
+
+            // Show new slide
+            document.getElementById(`slide-${currentSlide}`).classList.add('active');
+
+            // Update Buttons
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            
+            const nextBtn = document.getElementById('nextBtn');
+            if (currentSlide === totalSlides - 1) {
+                nextBtn.style.display = 'none'; // Hide next button on results page
+                document.getElementById('prevBtn').style.display = 'none';
+            } else if (currentSlide === 4) {
+                nextBtn.innerText = "Submit Quiz";
+                nextBtn.style.backgroundColor = "#16a34a"; // Green button for submit
+            } else {
+                nextBtn.style.display = 'block';
+                document.getElementById('prevBtn').style.display = 'block';
+                nextBtn.innerText = "Next";
+                nextBtn.style.backgroundColor = "var(--primary-color)";
+            }
+        }
+
+        // Score Calculation Logic
+        function calculateScore() {
+            let score = 0;
+            quizData.forEach((q, index) => {
+                const selected = document.querySelector(`input[name="q${index}"]:checked`);
+                if (selected && parseInt(selected.value) === q.answer) {
+                    score++;
+                }
+            });
+
+            document.getElementById('score-display').innerText = `${score} / 10`;
+            
+            const msgEl = document.getElementById('score-message');
+            if(score === 10) msgEl.innerText = "Perfect! You are an AI expert!";
+            else if(score >= 7) msgEl.innerText = "Great job! You know your stuff.";
+            else if(score >= 5) msgEl.innerText = "Good effort! Review the slides to learn more.";
+            else msgEl.innerText = "Don't worry, AI is a complex topic. Try reading the slides again!";
+            
+            // Scroll to top of results
+            document.getElementById(`slide-5`).scrollTop = 0;
+        }
+    </script>
+</body>
+</html>
